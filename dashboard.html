@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | MindCare AI</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">✦ MindCare<span>AI</span></a>
+  <div class="top-actions">
+    <span class="profile">👤</span>
+    <a href="login.html" class="logout">Log in</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
+      <h1>Hello, <span id="userName">Friend</span> 💜</h1>
+      <p class="welcome-text">Take a moment for yourself. How are you feeling today?</p>
+    </div>
+    <div class="welcome-art">🌷</div>
+  </section>
+
+  <section class="mood-section">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">DAILY CHECK-IN</p>
+        <h2>How is your mood?</h2>
+      </div>
+      <span id="todayDate" class="date"></span>
+    </div>
+
+    <div class="mood-options">
+      <button class="mood" data-mood="Happy">
+        <span>😊</span><small>Happy</small>
+      </button>
+      <button class="mood" data-mood="Calm">
+        <span>😌</span><small>Calm</small>
+      </button>
+      <button class="mood" data-mood="Okay">
+        <span>🙂</span><small>Okay</small>
+      </button>
+      <button class="mood" data-mood="Sad">
+        <span>😔</span><small>Sad</small>
+      </button>
+      <button class="mood" data-mood="Stressed">
+        <span>😣</span><small>Stressed</small>
+      </button>
+    </div>
+
+    <p id="moodMessage" class="mood-message" aria-live="polite">
+      Your feelings matter. Choose the mood that best describes today.
+    </p>
+  </section>
+
+  <section class="stats">
+    <article class="stat-card">
+      <span class="stat-icon">🌱</span>
+      <p>Today's mood</p>
+      <h3 id="currentMood">Not selected</h3>
+      <small>Your daily check-in</small>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-icon">📖</span>
+      <p>Journal entries</p>
+      <h3 id="entryCount">0</h3>
+      <small>Saved on this device</small>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-icon">✨</span>
+      <p>Self-care</p>
+      <h3>One step</h3>
+      <small>Every small step counts</small>
+    </article>
+  </section>
+
+  <section class="tools-section">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">YOUR WELLNESS TOOLS</p>
+        <h2>Explore your space</h2>
+      </div>
+    </div>
+
+    <div class="tools-grid">
+      <a href="journal.html" class="tool-card journal">
+        <span class="tool-icon">📔</span>
+        <h3>My Journal</h3>
+        <p>Write your thoughts and reflect on your day.</p>
+        <strong>Open Journal →</strong>
+      </a>
+
+      <a href="chat.html" class="tool-card chat">
+        <span class="tool-icon">💬</span>
+        <h3>AI Wellness Chat</h3>
+        <p>Share what's on your mind with your AI companion.</p>
+        <strong>Start Chat →</strong>
+      </a>
+
+      <a href="mood.html" class="tool-card tracking">
+        <span class="tool-icon">📊</span>
+        <h3>Mood History</h3>
+        <p>Explore your mood check-ins and patterns.</p>
+        <strong>View Mood →</strong>
+      </a>
+
+      <a href="index.html" class="tool-card home">
+        <span class="tool-icon">🏡</span>
+        <h3>MindCare Home</h3>
+        <p>Return to your wellness homepage.</p>
+        <strong>Go Home →</strong>
+      </a>
+    </div>
+  </section>
+
+  <section class="reminder">
+    <div class="reminder-icon">🌸</div>
+    <div>
+      <p class="eyebrow">A GENTLE REMINDER</p>
+      <h2>You don't have to have everything figured out.</h2>
+      <p>Take a breath. Give yourself time. Small steps are still progress.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  MindCare AI · Your wellbeing matters 💜
+  <small>This website offers wellness support, not medical diagnosis or emergency care.</small>
+</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | MindCare AI</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <a class="brand" href="index.html">✦ MindCare<span>AI</span></a>
+
+    <section class="auth-card">
+      <div class="welcome-icon">🌷</div>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Good to see you!</h1>
+      <p class="subtitle">Sign in and continue your wellness journey.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" type="password" placeholder="Enter your password" required>
+          <button type="button" class="show-password" data-target="password">Show</button>
+        </div>
+
+        <button class="submit-btn" type="submit">Login →</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+
+      <p class="switch-link">New to MindCare? <a href="signup.html">Create an account</a></p>
+      <a class="back-link" href="index.html">← Back to home</a>
+    </section>
+
+    <p class="footer-note">You deserve a moment of peace. 💜</p>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

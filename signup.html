@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | MindCare AI</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <a class="brand" href="index.html">✦ MindCare<span>AI</span></a>
+
+    <section class="auth-card">
+      <div class="welcome-icon">💜</div>
+      <p class="eyebrow">YOUR WELLNESS JOURNEY</p>
+      <h1>Create your account</h1>
+      <p class="subtitle">A little space just for you. Start your journey today.</p>
+
+      <form id="signupForm">
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="Enter your name" required minlength="2">
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" type="password" placeholder="At least 8 characters" required minlength="8">
+          <button type="button" class="show-password" data-target="password">Show</button>
+        </div>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" placeholder="Enter password again" required minlength="8">
+
+        <button class="submit-btn" type="submit">Create Account →</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+
+      <p class="switch-link">Already have an account? <a href="login.html">Log in</a></p>
+      <a class="back-link" href="index.html">← Back to home</a>
+    </section>
+
+    <p class="footer-note">Your wellbeing matters. Take it one day at a time. ✨</p>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

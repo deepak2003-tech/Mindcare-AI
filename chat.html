@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Wellness Chat | MindCare AI</title>
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">✦ MindCare<span>AI</span></a>
+  <a href="dashboard.html" class="back-btn">← Dashboard</a>
+</header>
+
+<main class="chat-layout">
+  <section class="chat-panel">
+    <div class="chat-header">
+      <div class="bot-avatar">💜</div>
+      <div class="bot-info">
+        <h1>MindCare Companion</h1>
+        <p><span class="online-dot"></span> Wellness support · Demo mode</p>
+      </div>
+      <button id="clearChat" class="clear-btn" type="button">Clear</button>
+    </div>
+
+    <div class="privacy-note">
+      This is a demo chatbot with sample responses, not a live AI service.
+      Avoid sharing private or identifying information.
+    </div>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+      <div class="message bot-message">
+        <div class="message-avatar">💜</div>
+        <div class="bubble">
+          <p>Hello! Welcome to your wellness space. 🌷</p>
+          <p>You can share what's on your mind, or tell me how your day has been. I'm here to offer supportive reflection.</p>
+          <span class="message-time">MindCare Companion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="suggestions">
+      <button type="button" class="suggestion">I feel stressed</button>
+      <button type="button" class="suggestion">I had a good day</button>
+      <button type="button" class="suggestion">Help me relax</button>
+    </div>
+
+    <form id="chatForm" class="chat-input-area">
+      <label for="userMessage" class="sr-only">Your message</label>
+      <textarea
+        id="userMessage"
+        rows="1"
+        maxlength="1000"
+        placeholder="Write what's on your mind..."
+        required
+      ></textarea>
+      <button type="submit" id="sendButton" aria-label="Send message">➤</button>
+    </form>
+
+    <p class="chat-disclaimer">
+      MindCare AI offers general wellness support, not diagnosis or treatment.
+      It is not an emergency service.
+    </p>
+  </section>
+
+  <aside class="side-note">
+    <div class="side-illustration">🌿</div>
+    <p class="eyebrow">A MOMENT FOR YOU</p>
+    <h2>It's okay to pause.</h2>
+    <p>Take a gentle breath. You don't need to solve everything at once.</p>
+    <div class="breathing-card">
+      <span>✨</span>
+      <strong>A small reminder</strong>
+      <p>Be patient with yourself. Every feeling deserves kindness.</p>
+    </div>
+    <a href="journal.html" class="journal-link">Write in your journal →</a>
+  </aside>
+</main>
+
+<script src="chat.js"></script>
+</body>
+</html>

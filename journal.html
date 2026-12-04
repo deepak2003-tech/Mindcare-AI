@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Journal | MindCare AI</title>
+  <link rel="stylesheet" href="journal.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">✦ MindCare<span>AI</span></a>
+  <a href="dashboard.html" class="back-btn">← Dashboard</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <span class="tag">✧ YOUR PRIVATE REFLECTION SPACE</span>
+    <h1>Dear Diary, <span>💜</span></h1>
+    <p>Let your thoughts flow. Take a moment to understand how you feel.</p>
+  </section>
+
+  <section class="editor">
+    <div class="editor-heading">
+      <div>
+        <p class="eyebrow">NEW ENTRY</p>
+        <h2>How was your day?</h2>
+      </div>
+      <span id="entryDate" class="date"></span>
+    </div>
+
+    <form id="journalForm">
+      <label for="entryTitle">Give your entry a title</label>
+      <input
+        id="entryTitle"
+        type="text"
+        placeholder="Example: A peaceful evening..."
+        maxlength="80"
+        required
+      >
+
+      <label>How are you feeling?</label>
+      <div class="mood-options">
+        <button type="button" class="mood" data-mood="Happy">😊<small>Happy</small></button>
+        <button type="button" class="mood" data-mood="Calm">😌<small>Calm</small></button>
+        <button type="button" class="mood" data-mood="Okay">🙂<small>Okay</small></button>
+        <button type="button" class="mood" data-mood="Sad">😔<small>Sad</small></button>
+        <button type="button" class="mood" data-mood="Stressed">😣<small>Stressed</small></button>
+      </div>
+
+      <label for="entryText">Write your thoughts</label>
+      <textarea
+        id="entryText"
+        rows="7"
+        maxlength="5000"
+        placeholder="What's on your mind today? Write freely. This is your space..."
+        required
+      ></textarea>
+
+      <div class="writing-footer">
+        <small><span id="charCount">0</span>/5000 characters</small>
+        <button type="submit" class="save-btn">Save Journal Entry →</button>
+      </div>
+
+      <p id="formMessage" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="history">
+    <div class="history-heading">
+      <div>
+        <p class="eyebrow">YOUR MEMORIES</p>
+        <h2>Previous entries</h2>
+      </div>
+      <span id="totalEntries" class="count">0 entries</span>
+    </div>
+
+    <div id="entriesList" class="entries-list"></div>
+    <p id="emptyMessage" class="empty-message">
+      🌷 No journal entries yet. Your first reflection can start today.
+    </p>
+  </section>
+</main>
+
+<footer>
+  MindCare AI · Your thoughts matter 💜
+  <small>Your entries are stored in this browser on this device for now.</small>
+</footer>
+
+<script src="journal.js"></script>
+</body>
+</html>
