@@ -3,6 +3,8 @@ document.querySelectorAll(".show-password").forEach(button => {
   button.addEventListener("click", () => {
     const field = document.getElementById(button.dataset.target);
 
+    if (!field) return;
+
     if (field.type === "password") {
       field.type = "text";
       button.textContent = "Hide";
@@ -13,54 +15,124 @@ document.querySelectorAll(".show-password").forEach(button => {
   });
 });
 
-// Sign up form validation
+// Display messages
+function showMessage(message, success = false) {
+  const element = document.getElementById("message");
+
+  if (element) {
+    element.textContent = message;
+    element.style.color = success ? "#498b65" : "#d34b62";
+  }
+}
+
+// Signup
 const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
-  signupForm.addEventListener("submit", event => {
+  signupForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const password = document.getElementById("password").value;
-    const confirm = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("message");
+    const name = document.getElementById("name")?.value.trim();
+    const email = document.getElementById("email")?.value.trim();
+    const password = document.getElementById("password")?.value;
+    const confirm = document.getElementById("confirmPassword")?.value;
 
-    if (password.length < 8) {
-      message.textContent = "Password must contain at least 8 characters.";
-      message.style.color = "#d34b62";
+    if (!name || !email || !password || !confirm) {
+      showMessage("Please fill in all fields.");
+      return;
+    }
+
+    if (password.length < 8 || password.length > 72) {
+      showMessage("Password must contain 8–72 characters.");
       return;
     }
 
     if (password !== confirm) {
-      message.textContent = "Passwords do not match. Please try again.";
-      message.style.color = "#d34b62";
+      showMessage("Passwords do not match.");
       return;
     }
 
-    message.textContent =
-      "Form validated! Account creation will be enabled when we connect the secure backend.";
-    message.style.color = "#498b65";
+    const submitButton = signupForm.querySelector('[type="submit"]');
+
+    if (submitButton) submitButton.disabled = true;
+
+    showMessage("Creating your account...", true);
+
+    try {
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Signup failed.");
+      }
+
+      showMessage("Account created! Please log in.", true);
+
+      signupForm.reset();
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1200);
+
+    } catch (error) {
+      showMessage(error.message || "Unable to create account.");
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
 
-// Login form validation
+// Login
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-  loginForm.addEventListener("submit", event => {
+  loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
+    const email = document.getElementById("email")?.value.trim();
+    const password = document.getElementById("password")?.value;
 
     if (!email || !password) {
-      message.textContent = "Please enter your email and password.";
-      message.style.color = "#d34b62";
+      showMessage("Please enter your email and password.");
       return;
     }
 
-    message.textContent =
-      "Form validated! Secure login will be enabled after backend integration.";
-    message.style.color = "#498b65";
+    const submitButton = loginForm.querySelector('[type="submit"]');
+
+    if (submitButton) submitButton.disabled = true;
+
+    showMessage("Logging in...", true);
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Login failed.");
+      }
+
+      showMessage("Login successful! Redirecting...", true);
+
+      window.location.href = "dashboard.html";
+
+    } catch (error) {
+      showMessage(error.message || "Unable to log in.");
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
