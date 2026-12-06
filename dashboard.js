@@ -336,5 +336,59 @@ function renderWeeklyInsights(history) {
     chartElement.appendChild(row);
   });
 }
+
+// AI-POWERED MOOD ANALYSIS
+async function analyzeMood() {
+  const button = document.getElementById("analyzeMoodBtn");
+  const loading = document.getElementById("analysisLoading");
+  const errorBox = document.getElementById("analysisError");
+  const resultBox = document.getElementById("moodAnalysisResult");
+  const content = document.getElementById("analysisContent");
+
+  if (!button || !loading || !errorBox || !resultBox || !content) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Analyzing...";
+  loading.hidden = false;
+  errorBox.hidden = true;
+  resultBox.hidden = true;
+
+  try {
+    const response = await fetch("/api/mood-analysis", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to analyze moods.");
+    }
+
+    // Display AI response safely as plain text
+    content.textContent = data.analysis;
+    resultBox.hidden = false;
+
+  } catch (error) {
+    console.error("AI mood analysis error:", error);
+    errorBox.textContent = error.message;
+    errorBox.hidden = false;
+
+  } finally {
+    loading.hidden = true;
+    button.disabled = false;
+    button.textContent = "✨ Analyze My Mood";
+  }
+}
+
+// Connect the analysis button
+const analyzeButton = document.getElementById("analyzeMoodBtn");
+
+if (analyzeButton) {
+  analyzeButton.addEventListener("click", analyzeMood);
+                                      }
+  
 initializeDashboard();
   
