@@ -75,7 +75,39 @@
       <span id="totalEntries" class="count">0 entries</span>
     </div>
 
-    <div id="entriesList" class="entries-list"></div>
+    
+<!-- AI JOURNAL ANALYSIS -->
+<section class="journal-ai-section">
+  <h2>Understand Your Emotions 🤖💜</h2>
+
+  <p>Select a saved journal entry for AI analysis.</p>
+
+  <label for="journalAnalysisSelect">
+    Choose a journal entry
+  </label>
+
+  <select id="journalAnalysisSelect">
+    <option value="">Select an entry</option>
+  </select>
+
+  <button type="button" id="analyzeJournalBtn">
+    ✨ Analyze My Journal
+  </button>
+
+  <p id="journalAnalysisLoading" hidden>
+    AI is analyzing your journal...
+  </p>
+
+  <p id="journalAnalysisError" hidden></p>
+
+  <div id="journalAnalysisResult" hidden>
+    <h3>💜 Your AI Reflection</h3>
+    <div id="journalAnalysisContent"></div>
+  </div>
+</section>
+
+<div id="entriesList" class="entries-list"></div>
+    
     <p id="emptyMessage" class="empty-message">
       🌷 No journal entries yet. Your first reflection can start today.
     </p>
