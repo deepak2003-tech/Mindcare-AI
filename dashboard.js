@@ -1,3 +1,4 @@
+
 // Check login session before displaying dashboard
 async function checkLogin() {
   try {
@@ -18,7 +19,6 @@ async function checkLogin() {
       return false;
     }
 
-    // Display logged-in user's name
     const welcomeName = document.getElementById("userName");
 
     if (welcomeName) {
@@ -31,6 +31,37 @@ async function checkLogin() {
     console.error("Session check failed:", error);
     window.location.replace("login.html");
     return false;
+  }
+}
+
+// Load journal count from MongoDB
+async function loadJournalCount() {
+  const entryCount = document.getElementById("entryCount");
+
+  if (!entryCount) return;
+
+  try {
+    entryCount.textContent = "...";
+
+    const response = await fetch("/api/journals", {
+      method: "GET",
+      credentials: "same-origin"
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to load journal count.");
+    }
+
+    const data = await response.json();
+    const entries = Array.isArray(data.entries)
+      ? data.entries
+      : [];
+
+    entryCount.textContent = entries.length;
+
+  } catch (error) {
+    console.error("Journal count error:", error);
+    entryCount.textContent = "—";
   }
 }
 
@@ -73,7 +104,6 @@ async function initializeDashboard() {
   const moodButtons = document.querySelectorAll(".mood");
   const moodMessage = document.getElementById("moodMessage");
   const currentMood = document.getElementById("currentMood");
-  const entryCount = document.getElementById("entryCount");
   const todayDate = document.getElementById("todayDate");
 
   // Display today's date
@@ -88,9 +118,15 @@ async function initializeDashboard() {
   // Load saved mood
   const today = new Date().toISOString().slice(0, 10);
 
-  const savedMood = JSON.parse(
-    localStorage.getItem("mindcareMood") || "{}"
-  );
+  let savedMood = {};
+
+  try {
+    savedMood = JSON.parse(
+      localStorage.getItem("mindcareMood") || "{}"
+    );
+  } catch (error) {
+    savedMood = {};
+  }
 
   function selectMood(mood) {
     moodButtons.forEach(button => {
@@ -100,7 +136,9 @@ async function initializeDashboard() {
       );
     });
 
-    if (currentMood) currentMood.textContent = mood;
+    if (currentMood) {
+      currentMood.textContent = mood;
+    }
 
     const messages = {
       Happy: "That's lovely! Take a moment to appreciate what made you smile.",
@@ -130,15 +168,10 @@ async function initializeDashboard() {
     });
   });
 
-  // Display journal entry count
-  const entries = JSON.parse(
-    localStorage.getItem("mindcareEntries") || "[]"
-  );
-
-  if (entryCount) {
-    entryCount.textContent = entries.length;
-  }
+  // Get actual journal count from MongoDB
+  await loadJournalCount();
 }
 
 // Start dashboard
 initializeDashboard();
+      
