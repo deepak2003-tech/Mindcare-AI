@@ -362,3 +362,123 @@ footer small {
     font-size: 16px;
   }
 }
+/* WEEKLY MOOD INSIGHTS */
+
+.weekly-insights {
+  background: linear-gradient(135deg, #ffffff, #f7f0ff);
+  border: 1px solid #eadcf8;
+  border-radius: 22px;
+  padding: 28px;
+  margin-top: 30px;
+  box-shadow: 0 10px 30px rgba(91, 57, 135, 0.07);
+}
+
+.insight-icon {
+  font-size: 35px;
+}
+
+.insight-description {
+  color: #82798e;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.weekly-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.weekly-stat {
+  background: #ffffff;
+  border: 1px solid #eee5f7;
+  border-radius: 17px;
+  padding: 20px;
+  text-align: center;
+}
+
+.weekly-stat span {
+  font-size: 26px;
+}
+
+.weekly-stat h3 {
+  color: #7652b5;
+  font-size: 24px;
+  margin: 9px 0 5px;
+}
+
+.weekly-stat p {
+  color: #82798e;
+  font-size: 12px;
+}
+
+.weekly-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 25px 0;
+}
+
+.weekly-day {
+  display: grid;
+  grid-template-columns: 48px 1fr 38px;
+  align-items: center;
+  gap: 12px;
+}
+
+.weekly-day-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b4a70;
+}
+
+.weekly-track {
+  height: 12px;
+  background: #eee8f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.weekly-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.weekly-day-value {
+  font-size: 12px;
+  color: #82798e;
+  text-align: right;
+}
+
+.weekly-message {
+  background: #f1e9fb;
+  color: #65458d;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .weekly-insights {
+    padding: 20px 15px;
+  }
+
+  .weekly-stats {
+    gap: 10px;
+  }
+
+  .weekly-stat {
+    padding: 15px 8px;
+  }
+
+  .weekly-day {
+    grid-template-columns: 42px 1fr 30px;
+    gap: 8px;
+  }
+}
