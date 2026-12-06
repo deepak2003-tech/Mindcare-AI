@@ -1,5 +1,3 @@
-
-// Check login session before displaying dashboard
 async function checkLogin() {
   try {
     const response = await fetch("/api/auth/me", {
@@ -41,27 +39,124 @@ async function loadJournalCount() {
   if (!entryCount) return;
 
   try {
-    entryCount.textContent = "...";
-
     const response = await fetch("/api/journals", {
+      credentials: "same-origin"
+    });
+
+    if (!response.ok) throw new Error("Unable to load journals.");
+
+    const data = await response.json();
+    entryCount.textContent = Array.isArray(data.entries)
+      ? data.entries.length
+      : 0;
+
+  } catch (error) {
+    console.error("Journal count error:", error);
+    entryCount.textContent = "—";
+  }
+}
+
+// Use local date instead of UTC date
+function getLocalDate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+// Display selected mood
+function displayMood(mood) {
+  const moodButtons = document.querySelectorAll(".mood");
+  const currentMood = document.getElementById("currentMood");
+  const moodMessage = document.getElementById("moodMessage");
+
+  const messages = {
+    Happy: "That's lovely! Take a moment to appreciate what made you smile.",
+    Calm: "Enjoy this peaceful moment. You deserve it.",
+    Okay: "It's okay to have ordinary days. Be kind to yourself.",
+    Sad: "It's okay to feel sad. Give yourself time and consider talking to someone you trust.",
+    Stressed: "Take a slow breath. Try one small step at a time."
+  };
+
+  moodButtons.forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.mood === mood
+    );
+  });
+
+  if (currentMood) currentMood.textContent = mood;
+  if (moodMessage) moodMessage.textContent = messages[mood] || "";
+}
+
+// Load today's mood from MongoDB
+async function loadMood() {
+  try {
+    const response = await fetch("/api/moods", {
       method: "GET",
       credentials: "same-origin"
     });
 
     if (!response.ok) {
-      throw new Error("Unable to load journal count.");
+      throw new Error("Unable to load mood history.");
     }
 
     const data = await response.json();
-    const entries = Array.isArray(data.entries)
-      ? data.entries
-      : [];
+    const today = getLocalDate();
 
-    entryCount.textContent = entries.length;
+    const todayMood = (data.history || []).find(
+      item => item.date === today
+    );
+
+    if (todayMood) {
+      displayMood(todayMood.mood);
+    }
 
   } catch (error) {
-    console.error("Journal count error:", error);
-    entryCount.textContent = "—";
+    console.error("Mood loading error:", error);
+  }
+}
+
+// Save selected mood to MongoDB
+async function saveMood(mood, button) {
+  const moodMessage = document.getElementById("moodMessage");
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch("/api/moods", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        mood: mood,
+        date: getLocalDate()
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to save mood.");
+    }
+
+    displayMood(mood);
+
+  } catch (error) {
+    console.error("Mood save error:", error);
+
+    if (moodMessage) {
+      moodMessage.textContent = "Unable to save your mood. Please try again.";
+    }
+
+    alert(error.message);
+
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -71,7 +166,7 @@ async function initializeDashboard() {
 
   if (!authenticated) return;
 
-  // Logout functionality
+  // Logout
   const logoutBtn = document.getElementById("logoutBtn");
 
   if (logoutBtn) {
@@ -85,9 +180,7 @@ async function initializeDashboard() {
           credentials: "same-origin"
         });
 
-        if (!response.ok) {
-          throw new Error("Logout failed");
-        }
+        if (!response.ok) throw new Error("Logout failed");
 
         localStorage.removeItem("mindcareMood");
         window.location.replace("login.html");
@@ -100,13 +193,9 @@ async function initializeDashboard() {
     });
   }
 
-  // Dashboard elements
-  const moodButtons = document.querySelectorAll(".mood");
-  const moodMessage = document.getElementById("moodMessage");
-  const currentMood = document.getElementById("currentMood");
+  // Today's date
   const todayDate = document.getElementById("todayDate");
 
-  // Display today's date
   if (todayDate) {
     todayDate.textContent = new Date().toLocaleDateString("en-IN", {
       day: "numeric",
@@ -115,63 +204,21 @@ async function initializeDashboard() {
     });
   }
 
-  // Load saved mood
-  const today = new Date().toISOString().slice(0, 10);
-
-  let savedMood = {};
-
-  try {
-    savedMood = JSON.parse(
-      localStorage.getItem("mindcareMood") || "{}"
-    );
-  } catch (error) {
-    savedMood = {};
-  }
-
-  function selectMood(mood) {
-    moodButtons.forEach(button => {
-      button.classList.toggle(
-        "selected",
-        button.dataset.mood === mood
-      );
-    });
-
-    if (currentMood) {
-      currentMood.textContent = mood;
-    }
-
-    const messages = {
-      Happy: "That's lovely! Take a moment to appreciate what made you smile.",
-      Calm: "Enjoy this peaceful moment. You deserve it.",
-      Okay: "It's okay to have ordinary days. Be kind to yourself.",
-      Sad: "It's okay to feel sad. Give yourself time and consider talking to someone you trust.",
-      Stressed: "Take a slow breath. Try one small step at a time."
-    };
-
-    if (moodMessage) {
-      moodMessage.textContent = messages[mood] || "";
-    }
-
-    localStorage.setItem("mindcareMood", JSON.stringify({
-      date: today,
-      mood: mood
-    }));
-  }
-
-  if (savedMood.date === today && savedMood.mood) {
-    selectMood(savedMood.mood);
-  }
+  // Mood buttons
+  const moodButtons = document.querySelectorAll(".mood");
 
   moodButtons.forEach(button => {
     button.addEventListener("click", () => {
-      selectMood(button.dataset.mood);
+      saveMood(button.dataset.mood, button);
     });
   });
 
-  // Get actual journal count from MongoDB
-  await loadJournalCount();
+  // Load dashboard information
+  await Promise.all([
+    loadJournalCount(),
+    loadMood()
+  ]);
 }
 
-// Start dashboard
 initializeDashboard();
-      
+  
