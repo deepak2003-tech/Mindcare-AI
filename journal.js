@@ -17,23 +17,17 @@ function showMessage(message, success = false) {
   formMessage.style.color = success ? "#498b65" : "#c35469";
 }
 
-function formatDate(dateValue) {
-  const date = new Date(dateValue);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Date unavailable";
-  }
-
-  return date.toLocaleString("en-IN", {
+function formatDate(date) {
+  return new Date(date).toLocaleString("en-IN", {
     day: "numeric",
     month: "long",
     year: "numeric",
-    hour: "numeric",
+    hour: "2-digit",
     minute: "2-digit"
   });
 }
 
-// Check whether the user is logged in
+// Check login before opening journal
 async function checkLogin() {
   try {
     const response = await fetch("/api/auth/me", {
@@ -54,13 +48,13 @@ async function checkLogin() {
 
     return true;
   } catch (error) {
-    console.error("Login check failed:", error);
+    console.error("Login check error:", error);
     window.location.replace("login.html");
     return false;
   }
 }
 
-// Load journal entries from MongoDB
+// Load entries from MongoDB
 async function loadEntries() {
   try {
     const response = await fetch("/api/journals", {
@@ -68,27 +62,21 @@ async function loadEntries() {
       credentials: "same-origin"
     });
 
-    if (response.status === 401) {
-      window.location.replace("login.html");
-      return;
-    }
-
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Unable to load journal entries.");
+      throw new Error(data.error || "Unable to load journals.");
     }
 
     entries = data.entries || [];
     renderEntries();
 
   } catch (error) {
-    console.error("Load journal error:", error);
-    showMessage("Unable to load journal entries. Please refresh.", false);
+    console.error("Load journals error:", error);
+    showMessage(error.message, false);
   }
 }
 
-// Display journal entries
 function renderEntries() {
   entriesList.replaceChildren();
 
@@ -152,12 +140,12 @@ function renderEntries() {
           throw new Error(data.error || "Unable to delete entry.");
         }
 
-        showMessage("Journal entry deleted successfully.", true);
+        showMessage("Journal deleted successfully! 💜", true);
         await loadEntries();
 
       } catch (error) {
         console.error("Delete journal error:", error);
-        showMessage(error.message || "Unable to delete entry.", false);
+        showMessage(error.message, false);
         deleteButton.disabled = false;
         deleteButton.textContent = "Delete entry";
       }
@@ -168,12 +156,7 @@ function renderEntries() {
   });
 }
 
-// Character counter
-textInput.addEventListener("input", () => {
-  charCount.textContent = textInput.value.length;
-});
-
-// Today's date
+// Show today's date
 if (entryDate) {
   entryDate.textContent = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
@@ -181,6 +164,11 @@ if (entryDate) {
     year: "numeric"
   });
 }
+
+// Character counter
+textInput.addEventListener("input", () => {
+  charCount.textContent = textInput.value.length;
+});
 
 // Mood selection
 moodButtons.forEach(button => {
@@ -233,11 +221,6 @@ form.addEventListener("submit", async event => {
 
     const data = await response.json();
 
-    if (response.status === 401) {
-      window.location.replace("login.html");
-      return;
-    }
-
     if (!response.ok) {
       throw new Error(data.error || "Unable to save journal.");
     }
@@ -250,17 +233,13 @@ form.addEventListener("submit", async event => {
       button.classList.remove("selected");
     });
 
-    showMessage("Journal saved to MongoDB successfully! 💜", true);
+    showMessage("Journal saved successfully! 💜", true);
 
     await loadEntries();
 
   } catch (error) {
-    console.error("Journal save error:", error);
-    showMessage(
-      error.message || "Could not save journal. Please try again.",
-      false
-    );
-
+    console.error("Save journal error:", error);
+    showMessage(error.message || "Could not save journal.");
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
@@ -269,11 +248,11 @@ form.addEventListener("submit", async event => {
   }
 });
 
-// Start the journal page
+// Start journal page
 async function initializeJournal() {
-  const authenticated = await checkLogin();
+  const loggedIn = await checkLogin();
 
-  if (!authenticated) return;
+  if (!loggedIn) return;
 
   await loadEntries();
 }
