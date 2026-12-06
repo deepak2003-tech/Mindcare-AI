@@ -1,4 +1,3 @@
-
 import { connectDB } from "./db.js";
 import { getAuthToken, verifyToken } from "./auth/utils.js";
 import { ObjectId } from "mongodb";
@@ -135,7 +134,5 @@ Important:
       error: "Unable to analyze journal right now."
     });
   }
-                                  }
-
-
-      
+}
+        
