@@ -39,12 +39,10 @@ document.getElementById("entryDate").textContent =
     year: "numeric"
   });
 
-// Character counter
 textInput.addEventListener("input", () => {
   charCount.textContent = textInput.value.length;
 });
 
-// Select a mood
 moodButtons.forEach(button => {
   button.addEventListener("click", () => {
     selectedMood = button.dataset.mood;
@@ -55,11 +53,11 @@ moodButtons.forEach(button => {
   });
 });
 
-// Display entries safely
 function renderEntries() {
   const entries = getEntries();
 
   entriesList.replaceChildren();
+
   totalEntries.textContent =
     `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
 
@@ -102,7 +100,10 @@ function renderEntries() {
         return;
       }
 
-      const updated = getEntries().filter(item => item.id !== entry.id);
+      const updated = getEntries().filter(
+        item => item.id !== entry.id
+      );
+
       saveEntries(updated);
       renderEntries();
     });
@@ -112,14 +113,19 @@ function renderEntries() {
   });
 }
 
-// Save a new entry
-form.addEventListener("submit", event => {
+function showMessage(message, success) {
+  formMessage.textContent = message;
+  formMessage.style.color = success ? "#498b65" : "#c35469";
+}
+
+// Save journal to MongoDB
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
   const title = titleInput.value.trim();
-  const text = textInput.value.trim();
+  const content = textInput.value.trim();
 
-  if (!title || !text) {
+  if (!title || !content) {
     showMessage("Please enter a title and your journal thoughts.", false);
     return;
   }
@@ -129,39 +135,71 @@ form.addEventListener("submit", event => {
     return;
   }
 
-  const entries = getEntries();
+  const submitButton = form.querySelector('[type="submit"]');
 
-  const newEntry = {
-    id: Date.now().toString() + Math.random().toString(16).slice(2),
-    title: title,
-    text: text,
-    mood: selectedMood,
-    date: new Date().toLocaleString("en-IN"),
-    day: localDate()
-  };
-
-  entries.unshift(newEntry);
-
-  try {
-    saveEntries(entries);
-  } catch {
-    showMessage("Could not save. Your browser storage may be full.", false);
-    return;
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving...";
   }
 
-  form.reset();
-  charCount.textContent = "0";
-  selectedMood = "";
+  try {
+    const response = await fetch("/api/journals", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        title,
+        mood: selectedMood,
+        content
+      })
+    });
 
-  moodButtons.forEach(button => button.classList.remove("selected"));
+    const data = await response.json();
 
-  showMessage("Your journal entry has been saved successfully! 💜", true);
-  renderEntries();
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to save journal.");
+    }
+
+    // Keep a local display copy too
+    const newEntry = {
+      id: data.id,
+      title,
+      text: content,
+      mood: selectedMood,
+      date: new Date().toLocaleString("en-IN"),
+      day: localDate()
+    };
+
+    const entries = getEntries();
+    entries.unshift(newEntry);
+    saveEntries(entries);
+
+    form.reset();
+    charCount.textContent = "0";
+    selectedMood = "";
+
+    moodButtons.forEach(button => {
+      button.classList.remove("selected");
+    });
+
+    showMessage("Journal saved to MongoDB successfully! 💜", true);
+    renderEntries();
+
+  } catch (error) {
+    console.error("Journal save error:", error);
+
+    showMessage(
+      error.message || "Could not connect to the database. Please try again.",
+      false
+    );
+
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "Save Journal";
+    }
+  }
 });
-
-function showMessage(message, success) {
-  formMessage.textContent = message;
-  formMessage.style.color = success ? "#498b65" : "#c35469";
-}
 
 renderEntries();
