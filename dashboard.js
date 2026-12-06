@@ -18,8 +18,8 @@ async function checkLogin() {
       return false;
     }
 
-    // Display logged-in user's name if the element exists
-    const welcomeName = document.getElementById("welcomeName");
+    // Display logged-in user's name
+    const welcomeName = document.getElementById("userName");
 
     if (welcomeName) {
       welcomeName.textContent = data.user.name;
@@ -34,12 +34,42 @@ async function checkLogin() {
   }
 }
 
-// Run dashboard only after successful login
+// Initialize dashboard
 async function initializeDashboard() {
   const authenticated = await checkLogin();
 
   if (!authenticated) return;
 
+  // Logout functionality
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+      logoutBtn.disabled = true;
+      logoutBtn.textContent = "Logging out...";
+
+      try {
+        const response = await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+          throw new Error("Logout failed");
+        }
+
+        localStorage.removeItem("mindcareMood");
+        window.location.replace("login.html");
+
+      } catch (error) {
+        logoutBtn.disabled = false;
+        logoutBtn.textContent = "Logout";
+        alert("Unable to log out. Please try again.");
+      }
+    });
+  }
+
+  // Dashboard elements
   const moodButtons = document.querySelectorAll(".mood");
   const moodMessage = document.getElementById("moodMessage");
   const currentMood = document.getElementById("currentMood");
@@ -55,7 +85,7 @@ async function initializeDashboard() {
     });
   }
 
-  // Load saved mood from this device
+  // Load saved mood
   const today = new Date().toISOString().slice(0, 10);
 
   const savedMood = JSON.parse(
@@ -100,7 +130,7 @@ async function initializeDashboard() {
     });
   });
 
-  // Display locally saved journal entry count
+  // Display journal entry count
   const entries = JSON.parse(
     localStorage.getItem("mindcareEntries") || "[]"
   );
@@ -110,4 +140,5 @@ async function initializeDashboard() {
   }
 }
 
+// Start dashboard
 initializeDashboard();
