@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood History | MindCare AI</title>
+  <link rel="stylesheet" href="mood-history.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="dashboard.html" class="brand">
+      ✦ MindCare<span>AI</span>
+    </a>
+    <a href="dashboard.html" class="back-btn">
+      ← Dashboard
+    </a>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <span class="tag">✧ YOUR EMOTIONAL JOURNEY</span>
+      <h1>Your Mood <span>Journey 💜</span></h1>
+      <p>
+        Every feeling matters. Explore your emotions
+        and understand your mood patterns.
+      </p>
+    </section>
+
+    <section class="stats-section">
+      <h2>Mood Overview</h2>
+      <p class="section-description">
+        Your mood statistics from the last 30 records.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>😊</span>
+          <h3 id="happyCount">0</h3>
+          <p>Happy</p>
+        </div>
+
+        <div class="stat-card">
+          <span>😌</span>
+          <h3 id="calmCount">0</h3>
+          <p>Calm</p>
+        </div>
+
+        <div class="stat-card">
+          <span>🙂</span>
+          <h3 id="okayCount">0</h3>
+          <p>Okay</p>
+        </div>
+
+        <div class="stat-card">
+          <span>😔</span>
+          <h3 id="sadCount">0</h3>
+          <p>Sad</p>
+        </div>
+
+        <div class="stat-card">
+          <span>😣</span>
+          <h3 id="stressedCount">0</h3>
+          <p>Stressed</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2>Your Mood Distribution</h2>
+      <p class="section-description">
+        See how often you selected each mood.
+      </p>
+
+      <div id="moodChart" class="mood-chart">
+        <p>Loading your mood chart...</p>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-heading">
+        <div>
+          <h2>Recent Mood History</h2>
+          <p class="section-description">
+            Your last 30 recorded moods.
+          </p>
+        </div>
+        <span id="recordCount">0 records</span>
+      </div>
+
+      <div id="moodHistory" class="mood-history">
+        <p>Loading your mood history...</p>
+      </div>
+    </section>
+
+    <p id="pageMessage" aria-live="polite"></p>
+
+  </main>
+
+  <footer>
+    MindCare AI · Every feeling deserves kindness 💜
+  </footer>
+
+  <script src="mood-history.js"></script>
+</body>
+</html>
